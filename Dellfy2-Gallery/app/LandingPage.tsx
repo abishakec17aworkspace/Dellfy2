@@ -1,13 +1,16 @@
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function App() {
+export default function LandingPage() {
   return (
+    <SafeAreaView>
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on </Text>
+      <Text>Landinng page </Text>
       <StatusBar style="auto" />
     </View>
+    </SafeAreaView>
   );
 }
 

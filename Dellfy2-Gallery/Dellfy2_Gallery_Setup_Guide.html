@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dellfy Gallery - Setup & CLI Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      margin:18px;
+      padding: 0;
+      line-height: 1.6;
+      font-size: 13.5px;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #09090b 0%, #1e1b4b 50%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 32px 36px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 25px -5px rgba(76, 29, 149, 0.3);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #ddd6fe;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+
+    .header-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .header-subtitle {
+      color: #94a3b8;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 24px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-number {
+      background: #7c3aed;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    pre {
+      background-color: #09090b;
+      color: #f1f5f9;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-top: 6px;
+      margin-bottom: 16px;
+      border: 1px solid #27272a;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: 'Fira Code', monospace;
+      background-color: #f1f5f9;
+      color: #6d28d9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .comment { color: #64748b; font-style: italic; }
+    .keyword { color: #c084fc; font-weight: 600; }
+    .string { color: #34d399; }
+    .function { color: #38bdf8; }
+
+    .note-box {
+      background: #f8fafc;
+      border-left: 4px solid #7c3aed;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-banner">
+    <div class="header-badge">Complete Step-by-Step CLI Guide</div>
+    <h1 class="header-title">Building Dellfy Gallery App</h1>
+    <p class="header-subtitle">React Native + Expo Router v6 + NativeWind v4 + Tailwind CSS Setup Specification</p>
+  </div>
+
+  <div class="note-box">
+    <strong>Overview:</strong> This guide provides the complete set of terminal CLI commands and file configurations required to create a modern dark-mode React Native application matching the exact architecture of Dellfy Gallery.
+  </div>
+
+  <div class="section-title">
+    <span class="section-number">1</span> Initialize Expo Router App
+  </div>
+  <p>Run the official Expo CLI command to initialize a new TypeScript Expo Router project:</p>
+  <pre><span class="comment"># Create new Expo app with default router template</span>
+npx create-expo-app@latest my-gallery-app --template default
+
+<span class="comment"># Navigate into project directory</span>
+cd my-gallery-app</pre>
+
+  <div class="section-title">
+    <span class="section-number">2</span> Install NativeWind v4 & Tailwind Dependencies
+  </div>
+  <p>Install NativeWind v4, Tailwind CSS, Reanimated, and Expo Web renderer dependencies:</p>
+  <pre><span class="comment"># Install NativeWind v4, Tailwind CSS & UI packages</span>
+npm install nativewind@^4.2.6 tailwindcss@^3.4.17 react-native-reanimated react-native-safe-area-context react-native-screens
+
+<span class="comment"># Install web support dependencies</span>
+npx expo install react-native-web react-dom</pre>
+
+  <div class="section-title">
+    <span class="section-number">3</span> Configure Tailwind CSS (<code>tailwind.config.js</code>)
+  </div>
+  <p>Create or update <code>tailwind.config.js</code> in the project root to scan Expo Router pages and components:</p>
+  <pre><span class="comment">/** @type {import('tailwindcss').Config} */</span>
+module.exports = {
+  content: [
+    <span class="string">"./app/**/*.{js,jsx,ts,tsx}"</span>,
+    <span class="string">"./components/**/*.{js,jsx,ts,tsx}"</span>,
+  ],
+  presets: [require(<span class="string">"nativewind/preset"</span>)],
+  theme: {
+    extend: {
+      colors: {
+        dark: {
+          900: <span class="string">"#09090b"</span>,
+          800: <span class="string">"#121215"</span>,
+          700: <span class="string">"#1c1c21"</span>,
+        },
+        primary: {
+          500: <span class="string">"#8b5cf6"</span>,
+          600: <span class="string">"#7c3aed"</span>,
+        },
+      },
+    },
+  },
+  plugins: [],
+};</pre>
+
+  <div class="section-title">
+    <span class="section-number">4</span> Configure Babel Preset (<code>babel.config.js</code>)
+  </div>
+  <p>Update <code>babel.config.js</code> to include <code>jsxImportSource: "nativewind"</code>:</p>
+  <pre>module.exports = <span class="keyword">function</span> (api) {
+  api.cache(<span class="keyword">true</span>);
+  <span class="keyword">return</span> {
+    presets: [
+      [<span class="string">"babel-preset-expo"</span>, { jsxImportSource: <span class="string">"nativewind"</span> }],
+      <span class="string">"nativewind/babel"</span>,
+    ],
+    plugins: [<span class="string">"react-native-reanimated/plugin"</span>],
+  };
+};</pre>
+
+  <div class="section-title">
+    <span class="section-number">5</span> Configure Metro Bundler (<code>metro.config.js</code>)
+  </div>
+  <p>Wrap the Metro configuration with NativeWind CSS processor:</p>
+  <pre><span class="keyword">const</span> { getDefaultConfig } = require(<span class="string">"expo/metro-config"</span>);
+<span class="keyword">const</span> { withNativeWind } = require(<span class="string">"nativewind/metro"</span>);
+
+<span class="keyword">const</span> config = getDefaultConfig(__dirname);
+
+module.exports = withNativeWind(config, { input: <span class="string">"./global.css"</span> });</pre>
+
+  <div class="section-title">
+    <span class="section-number">6</span> Global CSS & Layout Setup
+  </div>
+  <p>Create <code>global.css</code> in the root directory:</p>
+  <pre>@tailwind base;
+@tailwind components;
+@tailwind utilities;</pre>
+
+  <p>Import <code>global.css</code> inside <code>app/_layout.tsx</code>:</p>
+  <pre><span class="keyword">import</span> <span class="string">"../global.css"</span>;
+<span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> { Stack } <span class="keyword">from</span> <span class="string">"expo-router"</span>;
+
+<span class="keyword">export default function</span> RootLayout() {
+  <span class="keyword">return</span> (
+    &lt;<span class="function">Stack</span>
+      screenOptions={{
+        headerShown: <span class="keyword">false</span>,
+        contentStyle: { backgroundColor: <span class="string">"#09090b"</span> },
+      }}
+    /&gt;
+  );
+}</pre>
+
+  <div class="section-title">
+    <span class="section-number">7</span> TypeScript Environment Types (<code>nativewind-env.d.ts</code>)
+  </div>
+  <p>Create <code>nativewind-env.d.ts</code> in the root directory for TypeScript auto-completion:</p>
+  <pre><span class="comment">/// &lt;reference types="nativewind/types" /&gt;</span></pre>
+
+  <div class="section-title">
+    <span class="section-number">8</span> Launch & Test the App
+  </div>
+  <p>Run the application across your targeted platforms:</p>
+  <pre><span class="comment"># Start Metro bundler</span>
+npx expo start
+
+<span class="comment"># Run on Web</span>
+npx expo start --web
+
+<span class="comment"># Run on Android / iOS emulator</span>
+npx expo start --android
+npx expo start --ios</pre>
+
+  <div class="footer">
+    Generated for Dellfy Gallery App Specifications • Built with React Native & NativeWind v4
+  </div>
+
+</body>
+</html>

@@ -1,59 +1,67 @@
 import React, { useEffect } from "react";
-import { ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
+import { ImageBackground, Pressable, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { router } from "expo-router";
 
 export default function Index() {
   useEffect(() => {
+    // Auto navigation timer to onboarding landing page
     const timer = setTimeout(() => {
-      router.replace("/LandingPage");
-    }, 50000);
+      router.replace("/landing");
+    }, 4000);
 
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <ImageBackground
-      source={require("../assets/Grace.jpg")}
-      style={styles.background}
-      resizeMode="cover"
-    >
-      <View style={styles.overlay}>
-        <Text style={styles.title}>Dellfy2-Gallery</Text>
+    <View className="flex-1 bg-dark-900">
+      <ImageBackground
+        source={require("../assets/Grace.jpg")}
+        className="flex-1 justify-center items-center"
+        resizeMode="cover"
+      >
+        {/* Dark backdrop overlay with subtle gradient glow */}
+        <View className="absolute inset-0 bg-black/60 justify-between items-center py-16 px-6">
+          <StatusBar style="light" />
 
-        <Pressable onPress={() => router.push("/LandingPage")}>
-          <Text style={styles.buttonText}>Let's Start</Text>
-        </Pressable>
+          {/* Top Logo / App Title Badge */}
+          <View className="items-center mt-10">
+            <View className="px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-500/40 mb-4">
+              <Text className="text-violet-300 font-semibold text-xs tracking-widest uppercase">
+                Dellfy Gallery v2.0
+              </Text>
+            </View>
+            <Text className="text-4xl font-extrabold text-white tracking-tight text-center">
+              Capture & Curate
+            </Text>
+            <Text className="text-gray-400 text-base text-center mt-2 max-w-xs">
+              Your personal intelligent photo collection & showcase
+            </Text>
+          </View>
 
-        <StatusBar style="light" />
-      </View>
-    </ImageBackground>
+          {/* Bottom Action Area */}
+          <View className="w-full items-center mb-8 space-y-4">
+            <Pressable
+              onPress={() => router.replace("/landing")}
+              className="w-full max-w-xs bg-violet-600 active:bg-violet-700 py-4 px-8 rounded-2xl items-center shadow-lg shadow-violet-500/30"
+            >
+              <Text className="text-white font-bold text-lg tracking-wide">
+                Get Started
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => router.replace("/(auth)/login")}
+              className="py-2"
+            >
+              <Text className="text-gray-400 text-sm font-medium">
+                Already have an account?{" "}
+                <Text className="text-violet-400 font-semibold underline">Sign In</Text>
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </ImageBackground>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-  },
-  overlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.15)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  title: {
-    color: "#fff",
-    fontSize: 32,
-    fontWeight: "bold",
-    marginBottom: 20,
-  },
-  buttonText: {
-    color: "#fff",
-    fontSize: 18,
-    fontWeight:600,
-    backgroundColor:"black",
-    padding:12,
-    borderRadius:12,
-  },
-});

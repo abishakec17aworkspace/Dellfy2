@@ -8,7 +8,7 @@ export default function Index() {
     // Auto navigation timer to onboarding landing page
     const timer = setTimeout(() => {
       router.replace("/landing");
-    }, 4000);
+    }, 40000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -21,29 +21,29 @@ export default function Index() {
         resizeMode="cover"
       >
         {/* Dark backdrop overlay with subtle gradient glow */}
-        <View className="absolute inset-0 bg-black/60 justify-between items-center py-16 px-6">
+        <View className="absolute inset-0 bg-black/35 justify-center items-center py-16 px-6">
           <StatusBar style="light" />
 
           {/* Top Logo / App Title Badge */}
-          <View className="items-center mt-10">
-            <View className="px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-500/40 mb-4">
-              <Text className="text-violet-300 font-semibold text-xs tracking-widest uppercase">
+          <View className="items-start mt-8 my-16 ">
+            <View className="px-4 py-1.5 rounded-full  mb-4 ">
+              <Text className="text-red-500 font-light  text-6xl  tracking-widest uppercase">
                 Dellfy Gallery v2.0
               </Text>
             </View>
-            <Text className="text-4xl font-extrabold text-white tracking-tight text-center">
+            <Text className="text-2xl font-extrabold text-white tracking-tight text-center pl-6">
               Capture & Curate
             </Text>
-            <Text className="text-gray-400 text-base text-center mt-2 max-w-xs">
+            <Text className="text-gray-400 text-base text-start mt-2 pl-6 max-w-xs">
               Your personal intelligent photo collection & showcase
             </Text>
           </View>
 
           {/* Bottom Action Area */}
-          <View className="w-full items-center mb-8 space-y-4">
+          <View className="absolute bottom-[10%] w-full items-start ml-10 mb-8 space-y-4">
             <Pressable
               onPress={() => router.replace("/landing")}
-              className="w-full max-w-xs bg-violet-600 active:bg-violet-700 py-4 px-8 rounded-2xl items-center shadow-lg shadow-violet-500/30"
+              className="w-[50%] max-w-xs bg-orange-500 active:bg-white py-4 px-8 my-2 rounded-2xl items-center shadow-lg shadow-violet-500/30"
             >
               <Text className="text-white font-bold text-lg tracking-wide">
                 Get Started
@@ -51,12 +51,12 @@ export default function Index() {
             </Pressable>
 
             <Pressable
-              onPress={() => router.replace("/(auth)/login")}
+              onPress={() => router.replace("/(auth)/LoginPage")}
               className="py-2"
             >
               <Text className="text-gray-400 text-sm font-medium">
                 Already have an account?{" "}
-                <Text className="text-violet-400 font-semibold underline">Sign In</Text>
+                <Text className="text-orange-500 font-semibold underline">Sign In</Text>
               </Text>
             </Pressable>
           </View>

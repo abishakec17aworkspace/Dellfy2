@@ -54,12 +54,12 @@ export default function InterfaceSlider() {
         animated: true,
       });
     } else {
-      router.replace("/(auth)/login");
+      router.replace("/(auth)/LoginPage");
     }
   };
 
   const skipToAuth = () => {
-    router.replace("/(auth)/login");
+    router.replace("/(auth)/LoginPage");
   };
 
   return (
@@ -90,13 +90,15 @@ export default function InterfaceSlider() {
         keyExtractor={(item) => item.id}
         onMomentumScrollEnd={handleScroll}
         renderItem={({ item }) => (
-          <View style={{ width }} className="flex-1">
+          <View style={{ width }} className="flex-1 ">
             <ImageBackground
               source={item.image}
               className="flex-1 justify-end"
               resizeMode="cover"
             >
-              <View className="flex-1 bg-black/40 justify-end p-8 pb-36">
+            
+              <View className="flex-1 bg-black/25 justify-end pb-32">
+              <View className="p-4">
                 <View className="self-start px-3 py-1 rounded-md bg-violet-600/80 mb-3">
                   <Text className="text-white text-xs font-bold tracking-widest">
                     {item.tag}
@@ -109,13 +111,14 @@ export default function InterfaceSlider() {
                   {item.description}
                 </Text>
               </View>
+              </View>
             </ImageBackground>
           </View>
         )}
       />
 
       {/* Bottom Controls Bar */}
-      <View className="absolute bottom-8 left-0 right-0 z-20 px-8 flex-row items-center justify-between">
+      <View className="absolute bottom-28 left-0  right-0 z-20  px-8  flex-row  items-center justify-between">
         {/* Pagination Dots */}
         <View className="flex-row items-center space-x-2">
           {slides.map((_, index) => (
@@ -133,7 +136,7 @@ export default function InterfaceSlider() {
         {/* Action Button */}
         <Pressable
           onPress={nextSlide}
-          className="bg-violet-600 active:bg-violet-700 py-3.5 px-7 rounded-2xl flex-row items-center shadow-lg shadow-violet-500/30"
+          className="bg-violet-600 active:bg-violet-700 py-3.5 px-7  rounded-2xl flex-row items-center shadow-lg shadow-violet-500/30"
         >
           <Text className="text-white font-bold text-base mr-1">
             {currentIndex === slides.length - 1 ? "Get Started" : "Next"}
